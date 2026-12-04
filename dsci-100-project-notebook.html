@@ -7811,7 +7811,7 @@ a.anchor-link {
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">dplyr</span>::<span class="ansi-green-fg">lag()</span>      masks <span class="ansi-blue-fg">stats</span>::lag()
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">yardstick</span>::<span class="ansi-green-fg">spec()</span> masks <span class="ansi-blue-fg">readr</span>::spec()
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">recipes</span>::<span class="ansi-green-fg">step()</span>   masks <span class="ansi-blue-fg">stats</span>::step()
-<span class="ansi-blue-fg">•</span> Use <span class="ansi-green-fg">tidymodels_prefer()</span> to resolve common conflicts.
+<span class="ansi-blue-fg">•</span> Learn how to get started at <span class="ansi-green-fg">https://www.tidymodels.org/start/</span>
 
 <span class="ansi-bold">Rows: </span><span class="ansi-blue-fg">2092</span> <span class="ansi-bold">Columns: </span><span class="ansi-blue-fg">20</span>
 <span class="ansi-cyan-fg">──</span> <span class="ansi-bold">Column specification</span> <span class="ansi-cyan-fg">────────────────────────────────────────────────────────</span>
@@ -8584,7 +8584,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>About my research question, I will use KNN classification to predict won_at_least_one from seed, reg_wins_pct, and conf_wins_pct. This method is appropriate because the response is binary and KNN can capture nonlinear relationships without assuming a linear form. Its limitations are that it is sensitive to predictor scaling and irrelevant predictors, its performance depends on the choice of k, and it is less interpretable than a linear model.</p>
-<p>I will split the data into 75% training and 25% testing with initial_split(), stratified by won_at_least_one, and keep the test set untouched until the final evaluation. Because conf_wins_pct has 55 missing values, I will impute it with the training-set median using step_impute_median() inside the recipe, then center and scale all predictors using the training data. Within the training set, I will use 5-fold cross-validation to tune k from 1 to 10; there is no separate validation set because cross-validation supplies the validation estimates. I will choose the k with the highest mean cross-validation accuracy, then evaluate the final model once on the test set with accuracy, a confusion matrix, precision, and recall.</p>
+<p>I will split the data into 75% training and 25% testing with initial_split(), stratified by won_at_least_one, and keep the test set untouched until the final evaluation. Because conf_wins_pct has 55 missing values, I will impute it with the training-set median using step_impute_median() inside the recipe, then center and scale all predictors using the training data. Within the training set, I will use 5-fold cross-validation to tune k from 1 to 15; there is no separate validation set because cross-validation supplies the validation estimates. I will choose the k with the highest mean cross-validation accuracy, then evaluate the final model once on the test set with accuracy, a confusion matrix, precision, and recall.</p>
 </div>
 </div>
 </div>
@@ -8826,7 +8826,7 @@ Prediction FALSE TRUE
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-r"><pre><span></span><span class="c1"># Test-set accuracy, precision, and recall</span>
@@ -8893,7 +8893,7 @@ Prediction FALSE TRUE
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>This line plot shows the mean cross-validation accuracy for each candidate number of neighbors, with error bars for the standard error across the five folds. Accuracy is highest at k = 10, while k = 7 and 12 is almost identical; smaller values such as k = 1 or 2 perform noticeably worse. This plot is important because it justifies the choice of k and shows that the model's performance is relatively stable around k = 10. It also shows that increasing k beyond 10 does not improve accuracy.</p>
+<p>This line plot shows the mean cross-validation accuracy for each candidate number of neighbors. Accuracy is highest at k = 10, while k = 7 and 12 are almost identical; smaller values such as k = 1 or 2 perform noticeably worse. This plot is important because it justifies the choice of k and shows that the model's performance is relatively stable around k = 10. It also shows that increasing k beyond 10 does not improve accuracy.</p>
 </div>
 </div>
 </div>
@@ -8985,8 +8985,8 @@ Prediction FALSE TRUE
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The final KNN model used k = 7. Its cross-validation accuracy was about 75.9%, and its test accuracy was about 75.1%. Precision was 76.2% and recall was 75.6% for teams that won at least one game. This means the model classified about three-quarters of the test teams correctly, but it still made many mistakes. Seed was the strongest predictor: 93.9% of 1–4 seeds won at least one game, compared with only 2.0% of 13–16 seeds. Regular-season win percentage also had a positive relationship with the outcome. Conference win percentage was weaker and was highly correlated with regular-season win percentage.
-This was mostly what I expected, because lower seeds are usually stronger teams. Compared to the seed, a team's conference win percentage has very little impact on the predicted outcome. In fact, teams with seeds 13 to 16 had a higher average conference win percentage than those with seeds 9 to 12 likely because Winning frequently within a weak league does not necessarily indicate strong overall capability.
+<p>The final KNN model used k = 10. Its cross-validation accuracy was about 75%, and its test accuracy was about 75.1%. Precision was 75.1% and recall was 77.9% for teams that won at least one game. This means the model classified about three-quarters of the test teams correctly, but it still made many mistakes. In the exploratory analysis, seed had the strongest relationship with the outcome: 93.9% of 1–4 seeds won at least one game, compared with only 2.0% of 13–16 seeds. Regular-season win percentage was also positively related to the outcome. Conference win percentage had a much weaker relationship and was highly correlated with regular-season win percentage.</p>
+<p>This was mostly what I expected, because lower seeds are usually stronger teams. Compared to the seed, a team's conference win percentage has very little impact on the predicted outcome. In fact, teams with seeds 13 to 16 had a higher average conference win percentage than those with seeds 9 to 12 likely because Winning frequently within a weak league does not necessarily indicate strong overall capability.
 Future work could add variables such as first_game_at_home or bid, compare KNN with logistic regression, and study whether seed has become more or less important over time.</p>
 </div>
 </div>
