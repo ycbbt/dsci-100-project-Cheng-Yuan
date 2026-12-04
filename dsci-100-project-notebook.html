@@ -7811,7 +7811,7 @@ a.anchor-link {
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">dplyr</span>::<span class="ansi-green-fg">lag()</span>      masks <span class="ansi-blue-fg">stats</span>::lag()
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">yardstick</span>::<span class="ansi-green-fg">spec()</span> masks <span class="ansi-blue-fg">readr</span>::spec()
 <span class="ansi-red-fg">✖</span> <span class="ansi-blue-fg">recipes</span>::<span class="ansi-green-fg">step()</span>   masks <span class="ansi-blue-fg">stats</span>::step()
-<span class="ansi-blue-fg">•</span> Learn how to get started at <span class="ansi-green-fg">https://www.tidymodels.org/start/</span>
+<span class="ansi-blue-fg">•</span> Search for functions across packages at <span class="ansi-green-fg">https://www.tidymodels.org/find/</span>
 
 <span class="ansi-bold">Rows: </span><span class="ansi-blue-fg">2092</span> <span class="ansi-bold">Columns: </span><span class="ansi-blue-fg">20</span>
 <span class="ansi-cyan-fg">──</span> <span class="ansi-bold">Column specification</span> <span class="ansi-cyan-fg">────────────────────────────────────────────────────────</span>
@@ -8160,6 +8160,10 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-r"><pre><span></span><span class="n">tidy_basketball_data</span><span class="w"> </span><span class="o">|&gt;</span>
 <span class="w">  </span><span class="nf">summarise</span><span class="p">(</span>
+<span class="w">    </span><span class="n">year_mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span>
+<span class="w">    </span><span class="n">year_min</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span>
+<span class="w">    </span><span class="n">year_max</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span>
+<span class="w">      </span>
 <span class="w">    </span><span class="n">seed_mean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w"> </span>
 <span class="w">    </span><span class="n">seed_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span><span class="w"> </span>
 <span class="w">    </span><span class="n">seed_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span><span class="w"> </span><span class="n">na.rm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">),</span>
@@ -8184,13 +8188,13 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <table class="dataframe">
-<caption>A tibble: 1 × 9</caption>
+<caption>A tibble: 1 × 12</caption>
 <thead>
-<tr><th scope="col">seed_mean</th><th scope="col">seed_min</th><th scope="col">seed_max</th><th scope="col">reg_mean</th><th scope="col">reg_min</th><th scope="col">reg_max</th><th scope="col">conf_mean</th><th scope="col">conf_min</th><th scope="col">conf_max</th></tr>
-<tr><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
+<tr><th scope="col">year_mean</th><th scope="col">year_min</th><th scope="col">year_max</th><th scope="col">seed_mean</th><th scope="col">seed_min</th><th scope="col">seed_max</th><th scope="col">reg_mean</th><th scope="col">reg_min</th><th scope="col">reg_max</th><th scope="col">conf_mean</th><th scope="col">conf_min</th><th scope="col">conf_max</th></tr>
+<tr><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th><th scope="col">&lt;dbl&gt;</th></tr>
 </thead>
 <tbody>
-<tr><td>7.852207</td><td>1</td><td>16</td><td>76.09717</td><td>41.4</td><td>100</td><td>77.14795</td><td>21.4</td><td>100</td></tr>
+<tr><td>2001.841</td><td>1982</td><td>2018</td><td>7.852207</td><td>1</td><td>16</td><td>76.09717</td><td>41.4</td><td>100</td><td>77.14795</td><td>21.4</td><td>100</td></tr>
 </tbody>
 </table>
 </div>
@@ -8826,7 +8830,7 @@ Prediction FALSE TRUE
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-r"><pre><span></span><span class="c1"># Test-set accuracy, precision, and recall</span>
